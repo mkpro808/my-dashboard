@@ -302,6 +302,8 @@ nav{overflow-y:auto}@media (max-height:820px) and (min-width:701px){.nb{min-heig
 .htcus{display:inline-flex;gap:4px;align-items:center}#app .htcus input{width:64px;min-height:34px;padding:2px 8px;font-size:14px;margin:0;border-radius:17px}
 .phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:46vh;overflow-y:auto;margin:0 0 12px;-webkit-overflow-scrolling:touch}.phth{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line)}.phth img{width:100%;height:100%;object-fit:cover;display:block}.phth button{position:absolute;top:4px;right:4px;min-height:0;width:30px;height:30px;padding:0;margin:0;border-radius:15px;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:14px}.phth.arm{outline:3px solid #e5484d;outline-offset:-3px}.phth.arm button{width:auto;padding:0 10px;background:#e5484d;font-weight:700}
 .ver{font-size:11px;color:var(--mute);opacity:.45;text-align:right;margin:24px 2px 4px;user-select:none}
+.cdrow{display:flex;gap:10px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.cdrow::-webkit-scrollbar{display:none}.cdb{flex:1 0 260px;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:16px;background:linear-gradient(120deg,var(--cc),color-mix(in srgb,var(--cc) 55%,#f4a261));color:#fff;box-shadow:0 6px 16px -10px var(--cc)}.cdn{display:flex;flex-direction:column;align-items:center;min-width:58px;line-height:1}.cdn b{font-size:38px;font-weight:800}.cdn span{font-size:13px;opacity:.9;margin-top:2px}.cdn .cdnow{font-size:34px}.cdt{min-width:0}.cdt b{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdt span{display:block;font-size:14px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:700px){.cdb{flex-basis:85%;padding:8px 12px}.cdn b{font-size:30px}.cdt b{font-size:17px}}
+.cdout{display:none}.cdin{flex:1;margin:0 16px;justify-content:center}.cdin{overflow:hidden}.cdin .cdb{flex:0 1 280px;min-width:0;padding:5px 12px;gap:10px;max-height:56px}.cdin .cdn b{font-size:28px}.cdin .cdn span{font-size:11px}.cdin .cdt b{font-size:17px}.cdin .cdt span{font-size:13px}@media (max-width:700px){.cdout{display:flex}.cdin{display:none}}
 </style>
 </head>
 <body>
@@ -309,7 +311,7 @@ nav{overflow-y:auto}@media (max-height:820px) and (min-width:701px){.nb{min-heig
 <main id="mn"><header><div id="ttl"></div><div id="wx"></div><div id="sun"></div><div id="clk"></div></header><div id="app"></div></main>
 <div id="ovl"></div><div id="toast" data-a="toast"></div>
 <script>
-var APPVER='2026.11.26-1313', KEY='chorestars.v2', COLORS=['#f59e0b','#3b82f6','#ec4899','#10b981','#8b5cf6','#ef4444'];
+var APPVER='2026.11.28-1558', KEY='chorestars.v2', COLORS=['#f59e0b','#3b82f6','#ec4899','#10b981','#8b5cf6','#ef4444'];
 var SHORT={show:'Photos',cal:'Calendar',rem:'Remind'};
 var TABS=[['show','Slideshow'],['cal','Calendar'],['wx','Weather'],['traffic','Traffic'],['home','Home'],['chores','Chores'],['tasks','Lists'],['rem','Reminders'],['pomo','Pomodoro']];
 var ICON={hub:'<path d="M18 6.5a8 8 0 0 1 5 14.2c-1 .8-1.5 1.8-1.5 3v1.3h-7v-1.3c0-1.2-.5-2.2-1.5-3a8 8 0 0 1 5-14.2z" fill="var(--ic)"/><path d="M15.5 4a8 8 0 0 1 5 14.2c-1 .8-1.5 1.8-1.5 3v1.3h-7v-1.3c0-1.2-.5-2.2-1.5-3a8 8 0 0 1 5-14.2zM12 26.5h7M13.5 29.5h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',show:'<rect x="7" y="8.5" width="22" height="18" rx="3" fill="var(--ic)"/><rect x="4" y="6" width="22" height="18" rx="3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4.5 20l6-6 4.5 4.5 3-3 7.5 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="19.5" cy="11.5" r="2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',pomo:'<ellipse cx="17.5" cy="20" rx="11" ry="9.5" fill="var(--ic)"/><ellipse cx="15.5" cy="18" rx="11" ry="9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15.5 8.5c-1.6-2.2-4.2-2.6-6.2-2M15.5 8.5c1.6-2.2 4.2-2.6 6.2-2M15.5 8.5V4.5M15.5 13.5v4.5l3 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',cal:'<rect x="7.5" y="9.5" width="21" height="19" rx="4" fill="var(--ic)"/><rect x="4.5" y="7" width="21" height="19.5" rx="4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4.5 13h21M10 4.5v5M20 4.5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10 18.5h.1M15 18.5h.1M20 18.5h.1M10 22.5h.1M15 22.5h.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.8"/>',chores:'<polygon points="17.5,6.0 20.6,13.8 28.9,14.3 22.4,19.6 24.6,27.7 17.5,23.2 10.4,27.7 12.6,19.6 6.1,14.3 14.4,13.8" fill="var(--ic)"/><polygon points="15.5,4.0 18.6,11.8 26.9,12.3 20.4,17.6 22.6,25.7 15.5,21.2 8.4,25.7 10.6,17.6 4.1,12.3 12.4,11.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',tasks:'<rect x="8.5" y="8.5" width="19" height="21" rx="3.5" fill="var(--ic)"/><rect x="5.5" y="6" width="19" height="21.5" rx="3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 4.5h8v4h-8z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9.5 14.5l2 2 3.5-3.5M9.5 21.5l2 2 3.5-3.5M18 15.5h3M18 22.5h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',rem:'<path d="M18 7.5c4.6 0 7.5 3.4 7.5 8v4.5l2.5 4H8l2.5-4V15.5c0-4.6 2.9-8 7.5-8z" fill="var(--ic)"/><path d="M15.5 5.5c4.6 0 7.5 3.4 7.5 8V18l2.5 4H5.5L8 18v-4.5c0-4.6 2.9-8 7.5-8zM12.5 25.5a3 3 0 0 0 6 0M15.5 3v2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',sleep:'<path d="M23.5 21.5A10 10 0 0 1 13 7.5a10 10 0 1 0 12.5 12.6" fill="var(--ic)" transform="translate(2.5 2)"/><path d="M23.5 21.5A10 10 0 0 1 13 7.5a10 10 0 1 0 12.5 12.6z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M23 5v4M21 7h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8"/>'};
@@ -320,7 +322,7 @@ var MN=['January','February','March','April','May','June','July','August','Septe
 function calName(c){return String(c).replace(/(^|[^A-Za-z\u02bb])Ohana\b/g,'$1ʻOhana');}
 var CALCOL={jericho:'#3b82f6',kahoku:'#a78bfa',ohana:'#7e22ce',ekena:'#14b8a6'};
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], H0=7, H1=22, PX=50, DEFTITLE='Sombrio ʻOhana';
-var dd='', gLabels=[], calHide=(function(){try{return JSON.parse(localStorage.getItem('calHide')||'{}')||{};}catch(e){return {};}})(), TK=null, tkSel='', api=/^https?:$/.test(location.protocol), ver=0, busy=false, dirty=false, failed=false, pushT=null, GE=[], gErr=[], gN=-1, toastT=null;
+var GCD=[], dd='', gLabels=[], calHide=(function(){try{return JSON.parse(localStorage.getItem('calHide')||'{}')||{};}catch(e){return {};}})(), TK=null, tkSel='', api=/^https?:$/.test(location.protocol), ver=0, busy=false, dirty=false, failed=false, pushT=null, GE=[], gErr=[], gN=-1, toastT=null;
 var NAVX=false, tab='cal', edit=false, hist=false, trash=false, HF={p:'',r:'week'}, armed='', pick='', msg='', S, mo=null, wkStart=iso(new Date()), toNow=true;
 function p2(n){return n<10?'0'+n:''+n;}
 function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
@@ -367,7 +369,7 @@ function pull(first){
 }
 function gcal(){
   if(!api)return;
-  getJSON('/api/calendar').then(function(x){if(x.s!==200)return;GE=x.j.events||[];gErr=x.j.errors||[];gN=x.j.calendars||0;gLabels=x.j.labels||[];if(tab==='cal'&&!busyUI())rr();}).catch(function(){});
+  getJSON('/api/calendar').then(function(x){if(x.s!==200)return;GE=x.j.events||[];GCD=x.j.countdowns||[];gErr=x.j.errors||[];gN=x.j.calendars||0;gLabels=x.j.labels||[];if(tab==='cal'&&!busyUI())rr();}).catch(function(){});
 }
 function pid(name){for(var i=0;i<S.people.length;i++){if(S.people[i].name.toLowerCase()===String(name||'').toLowerCase())return S.people[i].id;}return '';}
 function find(a,id){for(var i=0;i<a.length;i++){if(a[i].id===id)return a[i];}return null;}
@@ -659,6 +661,13 @@ function vAgenda(r){
     h+='<h3 style="margin-top:18px">'+(k===T?'Today · ':'')+DN[d.getDay()]+', '+MN[d.getMonth()]+' '+d.getDate()+'</h3>';
     ev.forEach(function(e){var c=e.col||pc(e.who);h+='<div class="ar" data-a="evt" data-i="'+esc(e.id)+'" style="border-left-color:'+c+'"><span class="tm">'+(e.time?tf(e.time)+(e.end?' – '+tf(e.end):''):'All day')+'</span><span class="tt">'+esc(e.title)+'</span></div>';});}
   return any?h:'<p class="hint" style="margin-top:18px">Nothing scheduled for these two weeks.</p>';}
+function cdDays(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);}
+function vCountdown(cls){var T=iso(new Date()),L=GCD.filter(function(c){return !calHide[c.cal]&&c.last>=T;}).slice(0,cls==='cdin'?2:3);if(!L.length)return '';
+  return '<div class="cdrow '+cls+'">'+L.map(function(c){var n=cdDays(T,c.date),nm=String(c.title).replace(/\s*⏳\s*/g,' ').trim(),col=CALCOL[String(c.cal).toLowerCase()]||'#7e22ce';
+    var big=n>1?n:n===1?'1':'',lbl=n>1?'days':n===1?'day':'';
+    var msg=n>1?'to go':n===1?'Tomorrow':c.last>c.date&&T>c.date?'Happening now 🎉':'Today! 🎉';
+    var when=new Date(c.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    return '<div class="cdb" style="--cc:'+col+'"><div class="cdn">'+(big?'<b>'+big+'</b><span>'+lbl+'</span>':'<b class="cdnow">🎉</b>')+'</div><div class="cdt"><b>'+esc(nm)+'</b><span>'+(n>=1?msg+' · '+when:msg)+'</span></div></div>';}).join('')+'</div>';}
 function vCal(){
   var r=calRange(), T=iso(new Date()), nd=new Date(), nm=nd.getHours()*60+nd.getMinutes(), h, hr, grid=(calView==='m'||calView==='14');
   var gs=!api?'':gN===0?'Google Calendar not connected yet':gErr.length?'Couldn’t load: '+gErr.map(calName).join(', '):'';
@@ -666,7 +675,7 @@ function vCal(){
   var cals=gLabels.slice();if(S.events.length)cals.push('Dashboard');
   var nOn=cals.filter(function(c){return !calHide[c];}).length;
   var CAR='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  h='<div class="ctop"><div class="tbar"><button data-a="wk" data-n="-1">◀</button><button data-a="wk" data-n="0">Today</button><button data-a="wk" data-n="1">▶</button>';
+  h=vCountdown('cdout')+'<div class="ctop"><div class="tbar"><button data-a="wk" data-n="-1">◀</button><button data-a="wk" data-n="0">Today</button><button data-a="wk" data-n="1">▶</button>';
   h+='<div class="dd"><button class="ddb'+(dd==='view'?' open':'')+'" data-a="dd" data-i="view">'+vName+CAR+'</button>';
   if(dd==='view'){h+='<div class="menu">';VIEWS.forEach(function(v){h+='<button class="mi'+(v[0]===calView?' on':'')+'" data-a="cv" data-i="'+v[0]+'"><span class="ck">'+(v[0]===calView?'\u2713':'')+'</span>'+v[1]+'</button>';});h+='</div>';}
   h+='</div>';
@@ -676,7 +685,7 @@ function vCal(){
       h+='<button class="mi" data-a="ctog" data-i="'+esc(c)+'"><span class="sw" style="border-color:'+col+';background:'+(on?col:'transparent')+'">'+(on?'\u2713':'')+'</span>'+esc(calName(c))+'</button>';});
       h+='<div class="mf"><button class="mi" data-a="call" data-i="1">Show all</button><button class="mi" data-a="call" data-i="0">Hide all</button></div></div>';}
     h+='</div>';}
-  h+='</div><b class="clab">'+calLabel(r)+(gs?'<span class="gst">'+esc(gs)+'</span>':'')+'</b></div>';
+  h+='</div>'+vCountdown('cdin')+'<b class="clab">'+calLabel(r)+(gs?'<span class="gst">'+esc(gs)+'</span>':'')+'</b></div>';
   if(calView==='a')return h+vAgenda(r);
   if(grid)return h+vGrid(r,calView==='14'?7:3);
   var days=[];for(var i=0;i<r.n;i++)days.push(addDays(r.start,i));

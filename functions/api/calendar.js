@@ -16,6 +16,7 @@ export async function onRequestGet({ env }) {
   const winEnd = addDaysYmd(today, 190);
   const events = [];
   const errors = [];
+  const countdowns = []; // events tagged ⏳ or [countdown] in their title
   const labelOf = (key) => key.slice(4).toLowerCase().split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   await Promise.all(
     feeds.map(async (key) => {
@@ -24,17 +25,20 @@ export async function onRequestGet({ env }) {
         const r = await fetch(env[key], { cf: { cacheTtl: 300, cacheEverything: true } });
         if (!r.ok) throw new Error("HTTP " + r.status);
         const text = await r.text();
-        for (const e of icsToEvents(text, tz, winStart, winEnd)) {
+        const cds = [];
+        for (const e of icsToEvents(text, tz, winStart, winEnd, cds, today)) {
           e.cal = label;
           events.push(e);
         }
+        for (const c of cds) { c.cal = label; countdowns.push(c); }
       } catch (err) {
         errors.push(label);
       }
     })
   );
   events.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
-  return new Response(JSON.stringify({ events, errors, calendars: feeds.length, labels: feeds.map(labelOf), tz }), {
+  countdowns.sort((a, b) => a.date.localeCompare(b.date));
+  return new Response(JSON.stringify({ events, countdowns, errors, calendars: feeds.length, labels: feeds.map(labelOf), tz }), {
     headers: { "Content-Type": "application/json" },
   });
 }
@@ -244,7 +248,12 @@ function* occurrenceDates(start, rule, untilYmd, hardEnd) {
   }
 }
 
-function icsToEvents(text, tz, winStart, winEnd) {
+const CD_TAG = /\u23f3|\[countdown\]/i;
+const cleanTitle = (t) => t.replace(/\s*\[countdown\]\s*/gi, " ").trim();
+
+function icsToEvents(text, tz, winStart, winEnd, cds, today) {
+  cds = cds || [];
+  const cdSeen = new Set();
   const vevents = readVevents(text);
   const overridden = {}; // uid -> Set of original start keys replaced by edited copies
   for (const ev of vevents) {
@@ -259,7 +268,9 @@ function icsToEvents(text, tz, winStart, winEnd) {
     if (ev.STATUS && ev.STATUS.value.toUpperCase() === "CANCELLED") continue;
     const start = parseDate(ev.DTSTART, tz);
     if (!start) continue;
-    const title = ev.SUMMARY ? unescapeText(ev.SUMMARY.value) : "(No title)";
+    const rawTitle = ev.SUMMARY ? unescapeText(ev.SUMMARY.value) : "(No title)";
+    const tagged = CD_TAG.test(rawTitle);
+    const title = cleanTitle(rawTitle);
     const loc = ev.LOCATION ? unescapeText(ev.LOCATION.value) : "";
     const uid = ev.UID ? ev.UID.value : title + ymd(start.y, start.m, start.d);
     const end = parseDate(ev.DTEND, tz);
@@ -273,6 +284,16 @@ function icsToEvents(text, tz, winStart, winEnd) {
     } else {
       if (end && !end.allDay) lenMs = Math.max(0, toMs(end) - toMs(start));
       else if (dur !== null) lenMs = Math.max(0, dur);
+    }
+
+    // Countdown (one-off events, up to 3 years ahead; repeating ones are picked up below)
+    if (tagged && today && !ev.RRULE && !ev["RECURRENCE-ID"]) {
+      const sDay = start.allDay ? ymd(start.y, start.m, start.d) : ymdInZone(toMs(start), tz);
+      const last = start.allDay ? addDaysYmd(sDay, lenDays - 1) : ymdInZone(toMs(start) + Math.max(lenMs, 1) - 1, tz);
+      if (last >= today && sDay <= addDaysYmd(today, 1100) && !cdSeen.has(uid)) {
+        cdSeen.add(uid);
+        cds.push({ id: uid, title, date: sDay, last, time: start.allDay ? "" : hmInZone(toMs(start), tz) });
+      }
     }
 
     // Excluded dates
@@ -344,6 +365,17 @@ function icsToEvents(text, tz, winStart, winEnd) {
           }
         }
       }
+    }
+  }
+  if (today) {
+    // Repeating tagged events: the next occurrence inside the calendar window
+    for (const e of out) {
+      const uid = e.id.split("|")[0];
+      if (cdSeen.has(uid) || e.date < today) continue;
+      const v = vevents.find((x) => x.UID && x.UID.value === uid && x.RRULE);
+      if (!v || !CD_TAG.test(v.SUMMARY ? unescapeText(v.SUMMARY.value) : "")) continue;
+      cdSeen.add(uid);
+      cds.push({ id: uid, title: e.title, date: e.date, last: e.date, time: e.time || "" });
     }
   }
   return out;
